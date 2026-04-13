@@ -235,7 +235,7 @@ Model-specific dependencies may include:
 
 Model GitHub Repositories:
 - **Mesmer:** https://github.com/yuqiyuqitan/SPACEc
-  - test
+  - See README for installation instructions. Specify "mesmer" when running segmentation
 - **Cellpose-cyto3:** https://github.com/MouseLand/cellpose/
   - Released Version 3.1.1
 - **CellposeSAM:** https://github.com/yuqiyuqitan/SPACEc
@@ -247,7 +247,7 @@ Model GitHub Repositories:
 - **InstanSeg:** https://github.com/instanseg/instanseg
   - See README for installation instructions
 
-Some models are most practical with GPU acceleration. GPU acceleration may require additional installations to optimize for newer released GPUs.
+Some models are most practical with GPU acceleration. GPU acceleration may require newer CUDA installations to optimize for newer released GPUs. Some cases may require nightly builds.
 
 Because installation requirements vary by model family, separate conda environments may be useful when working across all notebooks.
 
