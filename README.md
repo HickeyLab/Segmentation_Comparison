@@ -233,7 +233,21 @@ Model-specific dependencies may include:
 - `tensorflow`
 - `napari`
 
-Some models are most practical with GPU acceleration.
+Model GitHub Repositories:
+- **Mesmer:** https://github.com/yuqiyuqitan/SPACEc
+  - test
+- **Cellpose-cyto3:** https://github.com/MouseLand/cellpose/
+  - Released Version 3.1.1
+- **CellposeSAM:** https://github.com/yuqiyuqitan/SPACEc
+  - Release Version 4.0.7 (Do not mix cellpose versions in one environment, only the latest will be used)
+- **CellSAM:** https://github.com/vanvalenlab/cellsam
+  - See README file for installation instructions
+- **MicroSAM:** https://github.com/computational-cell-analytics/micro-sam
+  - See README and documentation for installation instructions
+- **InstanSeg:** https://github.com/instanseg/instanseg
+  - See README for installation instructions
+
+Some models are most practical with GPU acceleration. GPU acceleration may require additional installations to optimize for newer released GPUs.
 
 Because installation requirements vary by model family, separate conda environments may be useful when working across all notebooks.
 
