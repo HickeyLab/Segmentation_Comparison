@@ -1,4 +1,4 @@
-# Confetti
+# Segmentation comparison
 
 This repository is aligned with the manuscript:
 
@@ -23,7 +23,7 @@ At a high level, the repository is organized into two major components:
 ## Repository Structure
 
 ```text
-Confetti/
+Segmentation_Comparison/
 ├── README.md
 ├── Segmentation_notebooks4user/
 │   ├── fluorescence_cell_culture/
@@ -254,5 +254,5 @@ Because installation requirements vary by model family, separate conda environme
 ## Citation
 
 If you use this repository in your work, please cite:
-- the associated Confetti manuscript
+- the associated manuscript
 - the original papers or repositories for the segmentation models you used
