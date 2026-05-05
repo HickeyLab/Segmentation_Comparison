@@ -225,11 +225,11 @@ Common packages used across the repository include:
 - `pathlib`
 
 Model-specific dependencies may include:
-- `cellpose`
-- `cellSAM`
-- `micro_sam`
-- `instanseg`
-- `spacec`
+- `cellpose`: v4.0.5, v3.1.1.2 
+- `cellSAM`: v1.1
+- `micro_sam`: v1.7.0
+- `instanseg`: v0.1.0
+- `spacec`: v0.0.9
 - `tensorflow`
 - `napari`
 
