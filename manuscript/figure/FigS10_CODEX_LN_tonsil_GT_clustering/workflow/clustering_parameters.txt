@@ -1,0 +1,14 @@
+CLUSTERING MARKERS + LEIDEN PARAMETERS (source: notebook/NB03_celltype_clustering.ipynb)
+
+Markers used for clustering
+  Lymph node (7): CD3, CD4, CD8, CD20, CD68, CD11c, CD31
+  Tonsil (8):     CD3 (CD3e), CD4, CD8, CD20, CD68, CD11c, CD31, PanCK
+
+Leiden parameters
+  resolution:   1.5 (both tissues, clustered separately)
+  n_neighbors:  30
+  use_rep:      X_pca
+  random_state: 0
+  flavor:       igraph
+  n_iterations: 2
+  directed:     False

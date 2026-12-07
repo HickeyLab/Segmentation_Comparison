@@ -1,0 +1,14 @@
+cell_type,CD3,CD4,CD8,CD45RO,CD20,CD21,CD68,CD11c,HLA-DR,CD31,PanCK,Ki67
+CD4 T,+,+,-,+/-,-,-,-,-,-/+,-,-,-
+CD8 T,+,-,+,+/-,-,-,-,-,-/+,-,-,-
+Memory T (CD4 or CD8),+,+/-,+/-,+,-,-,-,-,-/+,-,-,-
+B cell,-,-,-,-,+,+/-,-,-,+,-,-,-
+Proliferating B (germinal centre),-,-,-,-,+,+/-,-,-,+,-,-,+
+FDC / follicle stroma,-,-,-,-,-/low,+,-,-,+/-,-,-,-
+Macrophage,-,-/weak,-,-,-,-,+,+/-,+,-,-,-
+Dendritic cell,-,-/weak,-,-,-,-,-/low,+,+,-,-,-
+APC (HLA-DR+ only),-,-,-,-,-,-,-,-,+,-,-,-
+Endothelial,-,-,-,-,-,-,-,-,-/+,+,-,-
+Epithelial,-,-,-,-,-,-,-,-,-/+,-,+,+/-
+Stromal / Other (no lineage marker),-,-,-,-,-,-,-,-,-,-,-,-/+
+Mixed / artefact (segmentation spill-over or doublet),2+ lineages +,,,,,,,,,,,

@@ -1,0 +1,47 @@
+WORKFLOW: CODEX ground-truth cell-type annotation (whole-cell masks only)
+Project root: auto-detected by active notebooks from the current working directory (Windows and Linux compatible)
+Data: 10 hand-annotated 400x400 crops (5 lymph node "LN", 5 tonsil "Tnsl"); ImageJ ROI zips = segmentation ground truth.
+Panel (12 markers): CD3 (CD3e in tonsil), CD4, CD8, CD45RO, CD20, CD21, CD68, CD11c, HLA-DR, CD31, PanCK, Ki67.
+
+PIPELINE (notebooks in notebook/)
+  NB01_feature_extraction        ROI zips -> label masks -> per-cell morphology + per-channel MEAN intensity
+                                 out: data/processed/{masks,per_crop,merged}/, extraction_run_index.csv, figures/qc_*.png
+  NB02_preprocessing             per-organ 1-99 percentile clip on area and DAPI1 (5919 -> 5686 cells); z-score per organ
+                                 out: data/processed/NB02/
+  NB02b_channel_qc_background    re-measures every marker from the raw images: 3x3 median despeckle, per-crop baseline (p10) subtraction,
+                                 positive-pixel threshold, per-cell cleaned mean / ratio / posfrac / pos / spill flag; per-organ channel verdicts
+                                 (ELEVATED BACKGROUND, NO SIGNAL)            out: data/processed/NB02b/, figures/NB02b/
+  NB03_celltype_clustering       per organ (LN, Tnsl separately): PCA (X_pca) -> kNN(30) -> Leiden, RESOLUTION 1.5, on arcsinh(ratio) z-scored per organ
+                                 clustering markers (8): CD3 CD4 CD8 CD20 CD68 CD11c CD31 PanCK  (CD21/HLA-DR removed; NO SIGNAL markers dropped per organ)
+                                 annotation-only markers: CD21, HLA-DR, Ki67, CD45RO    out: data/processed/NB03/ (LN 21, Tnsl 21 clusters)
+  NB04_annotate_clusters         PREDICTED cell type per cluster + confidence + note; spill-over check; mixed-cluster check; ids C<k>P (never merged)
+                                 out: data/processed/NB04/cell_annotations.csv (+ evidence/composition/neighbour-context CSVs, annotated h5ad)
+  NB05_napari_visualization      kernel "Python (napari-env)". Boundaries layer + one Points layer per predicted cluster (dot at each mask centroid),
+                                 named C<k>P_<type>, all hidden at start. confirm() / flag_cluster() record decisions -> data/processed/NB06/manual_corrections.csv
+  NB06_correct_annotations       applies the decisions: single cluster -> C<k>CR (Confirmed Real); merged clusters -> C<k><j>MCR (Merged Real).
+                                 Undecided clusters stay unconfirmed.   out: data/processed/NB06/cell_annotations_real.csv (+ real h5ad)
+  NB07_visualize_final_celltypes final real-cell-type napari viewer for all crops; visualization only, records no corrections.
+  NB08_FigS10_finalized_figures  Fig S10A dot plot and S10B cell-type composition from the corrected labels in
+                                 data/processed/Yang_corrections.csv     out: figures/finalized_figure/
+
+KEY DEFINITIONS
+  Spill suspect   : cell is positive but its cleaned signal is < 1/3 of its brightest touching neighbour (NB02b); NB04 re-counts positives without them.
+  Mixed cluster   : different cells of one cluster belong to different lineages (e.g. some T-only, some B-only, each >= 15% of the cluster; "MIX?" >= 10%).
+                    One cell carrying two markers is NOT a mixed cluster (co-positive: usually spill-over or segmentation).
+  Prediction stage: clusters are never merged. Merging only happens in NB06 (MCR).
+  Annotation key  : workflow/annotation_key.{md,csv} (canonical +/- marker table, not data-driven; a checklist for manual review).
+
+KNOWN DATA ISSUES (from NB02b; see data/processed/NB02b/channel_qc.csv)
+  ELEVATED BACKGROUND : LN CD8, LN CD45RO, LN Ki67, Tnsl CD4, Tnsl CD3
+  NO SIGNAL (noise)   : LN PanCK, Tnsl CD45RO (verify in napari)
+  UNRELIABLE          : CD21 (excluded from active clustering and finalized dotplots; retained as annotation-only evidence)
+  Bright blobs positive in many channels at once (autofluorescence/debris): Tnsl cluster 15 (32 cells).
+  Cell means over masks are sensitive to haze, single-pixel speckle and bleed from bright neighbours; the numbers may not match what is seen.
+
+ENVIRONMENT NOTES
+  napari-env: napari 0.6.6, vispy 0.15.2, PyQt6. GPU OpenGL fails here (NVIDIA kernel module 595.71 vs user libs 595.91 mismatch), so the kernel
+  forces Mesa software rendering through EGL (QT_XCB_GL_INTEGRATION=xcb_egl, __EGL_VENDOR_LIBRARY_FILENAMES=.../50_mesa.json, LIBGL_ALWAYS_SOFTWARE=1).
+  Opening one crop takes ~20-30 s (progress bar shown).
+
+ARCHIVE (outdated_work/)
+  first-generation notebooks, PNG masks, napari h5ad; run1_res1.0_10markers/ = NB03/NB04/NB06 outputs from the first run (res 1.0, 10 markers, uncleaned features).
